@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PSA | Premium 3D Service</title>
+    
+    <link rel="manifest" href="data:application/json;base64,ewogICJnameIjogIlBTQSBPZmZpY2lhbCIsCiAgInNob3J0X25hbWUiOiAiUFNBIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGRkQ3MDAiLAogICJ0aGVtZV9jb2xvciI6ICIjMDA0ZmIzIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9jZG4taWNvbnMtcG5nLmZsYXRpY29uLmNvbS81MTIvMzUzNC8zNTM0MDMzLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfQogIF0KfQ==">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --psa-blue: #004fb3; --psa-yellow: #FFD700; }
+        
+        /* 3D Gradient Background */
+        body { 
+            background: radial-gradient(circle at top left, #FFD700, #ffcc00, #ff9900);
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            overflow-x: hidden; 
+            padding-bottom: 120px;
+            min-height: 100vh;
+        }
+
+        /* Slow Motion Marquee */
+        .marquee-box { background: #000; color: #fff; padding: 12px 0; border-bottom: 4px solid var(--psa-blue); overflow: hidden; }
+        .marquee-text { 
+            display: inline-block; 
+            white-space: nowrap; 
+            animation: slowScroll 30s linear infinite; 
+            font-weight: 800;
+            font-size: 16px;
+        }
+        @keyframes slowScroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+        /* 3D Glassmorphism Cards */
+        .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 15px; }
+        .cat-card { 
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--psa-blue);
+            border-radius: 20px;
+            padding: 15px 5px;
+            text-align: center;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1), inset 0 -4px 0 var(--psa-blue);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+        .cat-card:active { transform: scale(0.9) rotate(2deg); box-shadow: none; }
+        .cat-card i { font-size: 30px; color: var(--psa-blue); margin-bottom: 8px; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2)); }
+        .cat-card span { font-size: 11.5px; font-weight: 900; color: #1a1a1a; }
+
+        /* Real-Time Message Box */
+        #msg-win { 
+            display: none; position: fixed; inset: 0; background: #f0f2f5; z-index: 5000; 
+            flex-direction: column; animation: slideUp 0.4s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        
+        .msg-bubble { padding: 10px 15px; border-radius: 18px; max-width: 80%; font-weight: 600; font-size: 14px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .u-msg { background: var(--psa-blue); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .a-msg { background: white; color: black; align-self: flex-start; border-bottom-left-radius: 2px; }
+
+        /* Admin Dashboard */
+        #admin-panel { display: none; position: fixed; inset: 0; background: #fff; z-index: 10000; overflow-y: auto; }
+        .admin-item { background: #f9f9f9; margin: 10px; padding: 15px; border-radius: 15px; border: 2px solid #ddd; position: relative; }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-box">
+        <div class="marquee-text">
+            🌟 সব রকম সার্ভিস নিতে যেকোনো ক্যাটাগরিতে ক্লিক করুন এবং আপনার সমস্যা জানান, খুব শীঘ্রই আমাদের অফিস থেকে আপনার সাথে সরাসরি যোগাযোগ করা হবে। আমরা আপনার সেবায় সর্বদা নিয়োজিত। 🌟
+        </div>
+    </div>
+
+    <header class="p-6 text-center">
+        <div class="relative inline-block">
+            <img id="app-logo" src="https://cdn-icons-png.flaticon.com/512/3534/3534033.png" class="w-24 h-24 mx-auto mb-4 border-4 border-white rounded-[30px] shadow-2xl bg-white">
+            <div class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-yellow-400"></div>
+        </div>
+        <h1 class="text-4xl font-black text-blue-900 tracking-tighter drop-shadow-md">PSA AGENCY</h1>
+        <p class="text-xs font-bold text-blue-800 uppercase tracking-widest mt-1">Premium Public Services</p>
+    </header>
+
+    <div class="cat-grid">
+        <div class="cat-card bg-blue-900 !text-white !border-black" onclick="openForm('চাকরি খুঁজুন', true)"><i class="fas fa-briefcase !text-white"></i><span>চাকরি খুঁজুন</span></div>
+        <div class="cat-card bg-blue-900 !text-white !border-black" onclick="openForm('কেনাবেচা', true)"><i class="fas fa-store !text-white"></i><span>কেনাবেচা</span></div>
+        <div class="cat-card bg-orange-600 !text-white !border-black" onclick="openMsgBox()"><i class="fas fa-envelope-open-text !text-white"></i><span>মেসেজ বক্স</span></div>
+        
+        <script>
+            const services = [
+                ['কাজের লোক','broom'],['বাচ্চা দেখাশোনা','baby'],['এসি সার্ভিস','snowflake'],
+                ['রুম রেন্ট','house-user'],['প্রপার্টি সেল','building'],['ড্রাইভার','car-side'],
+                ['ইলেকট্রিশিয়ান','bolt'],['প্লাম্বার','faucet'],['রাজমিস্ত্রি','trowel-bricks'],
+                ['মেকানিক','tools'],['বাইক বুকিং','motorcycle'],['গাড়ি বুকিং','car'],
+                ['ডকুমেন্টস','file-pdf'],['দেশি খাবার','utensils'],['শাক-সবজি','leaf']
+            ];
+            services.forEach(s => {
+                document.write(`<div class="cat-card" onclick="openForm('${s[0]}')"><i class="fas fa-${s[1]}"></i><span>${s[0]}</span></div>`);
+            });
+        </script>
+    </div>
+
+    <div id="msg-win" class="flex">
+        <div class="bg-blue-900 p-5 text-white flex justify-between items-center shadow-lg">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-headset text-2xl"></i>
+                <span class="font-bold">কোম্পানি মেসেজ বক্স</span>
+            </div>
+            <button onclick="closeMsgBox()" class="text-2xl">&times;</button>
+        </div>
+        <div id="msg-body" class="flex-1 overflow-y-auto p-5 flex flex-col">
+            <div class="a-msg msg-bubble">স্বাগতম! আপনার কি জানার আছে এখানে লিখুন।</div>
+        </div>
+        <div class="p-4 bg-white flex gap-3 border-t shadow-inner">
+            <input type="text" id="msg-input" placeholder="এখানে মেসেজ লিখুন..." class="flex-1 bg-gray-100 p-4 rounded-2xl outline-none font-bold text-sm">
+            <button onclick="sendUserMsg()" class="bg-blue-900 text-white w-14 h-14 rounded-2xl shadow-lg"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div id="form-modal" class="fixed inset-0 bg-black/80 z-[6000] hidden items-center justify-center p-6 backdrop-blur-md">
+        <div class="bg-white w-full max-w-sm rounded-[40px] p-8 border-t-8 border-blue-900 shadow-2xl">
+            <h2 id="f-title" class="text-2xl font-black text-blue-900 mb-6 italic border-b-2 pb-2">সার্ভিস ফর্ম</h2>
+            <div class="space-y-4">
+                <input type="text" id="f-name" placeholder="আপনার নাম" class="w-full border-2 border-gray-200 p-4 rounded-2xl font-bold focus:border-blue-900 outline-none">
+                <input type="number" id="f-phone" placeholder="ফোন নাম্বার" class="w-full border-2 border-gray-200 p-4 rounded-2xl font-bold focus:border-blue-900 outline-none">
+                <textarea id="f-desc" placeholder="বিস্তারিত বিবরণ..." class="w-full border-2 border-gray-200 p-4 rounded-2xl font-bold focus:border-blue-900 outline-none h-24"></textarea>
+                <div id="f-photo-box" class="hidden"><input type="file" id="f-photo" class="text-xs font-bold text-blue-900"></div>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="submitRequest()" class="flex-1 bg-blue-900 text-white py-4 rounded-2xl font-black shadow-lg">SUBMIT</button>
+                <button onclick="document.getElementById('form-modal').style.display='none'" class="px-6 bg-gray-100 rounded-2xl font-bold">বন্ধ</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 h-24 bg-blue-900 flex items-center justify-around z-[4000] rounded-t-[45px] shadow-[0_-10px_40px_rgba(0,0,0,0.3)] border-t-4 border-yellow-400">
+        <a href="tel:8343088730" class="text-white text-3xl transition active:scale-75"><i class="fas fa-phone-volume"></i></a>
+        <button onclick="openMsgBox()" class="w-20 h-20 bg-white text-blue-900 rounded-full -mt-14 border-8 border-blue-900 flex items-center justify-center text-4xl shadow-2xl animate-pulse">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+        <button onclick="openAdmin()" class="text-white text-3xl transition active:scale-75"><i class="fas fa-shield-halved"></i></button>
+    </nav>
+
+    <div id="admin-panel">
+        <div class="bg-blue-900 p-6 text-white flex justify-between items-center sticky top-0 z-50">
+            <h2 class="font-black text-xl">CHAIRMAN DASHBOARD</h2>
+            <button onclick="location.reload()" class="bg-red-500 px-5 py-2 rounded-xl font-bold">LOGOUT</button>
+        </div>
+        <div id="admin-orders-list" class="p-2"></div>
+        <div id="admin-msgs-list" class="p-2">
+            <h3 class="p-4 font-black text-blue-900 border-b-4 border-blue-900 mb-4">ইউজার মেসেজ বক্স (Inbox):</h3>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyATxne5IejhbvXQ4nRAI_ggfR1LzSrx1Fo",
+            authDomain: "sasta-bazaar-5a1f6.firebaseapp.com",
+            databaseURL: "https://sasta-bazaar-5a1f6-default-rtdb.firebaseio.com",
+            projectId: "sasta-bazaar-5a1f6",
+            storageBucket: "sasta-bazaar-5a1f6.firebasestorage.app",
+            messagingSenderId: "109171472455",
+            appId: "1:109171472455:web:e1a20952f4bcb56e0a5962"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const uid = localStorage.getItem('psa_id') || 'U-' + Date.now();
+        localStorage.setItem('psa_id', uid);
+
+        // Form Functions
+        let activeCat = "";
+        function openForm(c, p=false) { 
+            activeCat = c; document.getElementById('f-title').innerText=c; 
+            document.getElementById('f-photo-box').style.display=p?'block':'none'; 
+            document.getElementById('form-modal').style.display='flex'; 
+        }
+
+        function submitRequest() {
+            const n=document.getElementById('f-name').value, p=document.getElementById('f-phone').value, d=document.getElementById('f-desc').value, img=document.getElementById('f-photo').files[0];
+            if(!n || !p) return alert("পুরো নাম ও ফোন নাম্বার দিন!");
+            const data = { cat: activeCat, name: n, phone: p, desc: d, time: Date.now(), uid: uid };
+            if(img) {
+                const r = new FileReader(); r.onload = (e) => { data.photo = e.target.result; db.ref('orders').push(data); alert("Submitted!"); location.reload(); };
+                r.readAsDataURL(img);
+            } else { db.ref('orders').push(data); alert("Submitted!"); location.reload(); }
+        }
+
+        // --- Improved Message Box System ---
+        function openMsgBox() {
+            document.getElementById('msg-win').style.display = 'flex';
+            // Listen for admin replies
+            db.ref('inbox/'+uid).on('value', snap => {
+                const body = document.getElementById('msg-body');
+                body.innerHTML = '<div class="a-msg msg-bubble">স্বাগতম! আপনার কি জানার আছে এখানে লিখুন। কোম্পানি থেকে উত্তর এখানে পাবেন।</div>';
+                snap.forEach(m => {
+                    const v = m.val();
+                    const align = v.role === 'user' ? 'u-msg' : 'a-msg';
+                    body.innerHTML += `<div class="${align} msg-bubble">${v.text}</div>`;
+                });
+                body.scrollTop = body.scrollHeight;
+            });
+        }
+
+        function closeMsgBox() {
+            // Clear local view as per request
+            document.getElementById('msg-body').innerHTML = "";
+            document.getElementById('msg-win').style.display = 'none';
+            // Stop listening to save data
+            db.ref('inbox/'+uid).off();
+        }
+
+        function sendUserMsg() {
+            const i = document.getElementById('msg-input');
+            if(!i.value.trim()) return;
+            db.ref('inbox/'+uid).push({ role: 'user', text: i.value, time: Date.now() });
+            i.value = "";
+        }
+
+        // Admin Panel Logic
+        function openAdmin() {
+            if(prompt("Chairman Pin:") === "787648255") {
+                document.getElementById('admin-panel').style.display = 'block';
+                // Load Orders
+                db.ref('orders').on('value', s => {
+                    const list = document.getElementById('admin-orders-list');
+                    list.innerHTML = '<h3 class="p-4 font-black text-blue-900 border-b-4 border-blue-900 mb-4">সার্ভিস অর্ডার লিস্ট:</h3>';
+                    s.forEach(o => {
+                        const v = o.val(); const k = o.key;
+                        list.innerHTML += `<div class="admin-item">
+                            <p class="font-black text-blue-900 uppercase">${v.cat}</p>
+                            <p class="font-bold">কাস্টমার: ${v.name} | ${v.phone}</p>
+                            <p class="text-xs italic">${v.desc}</p>
+                            ${v.photo ? `<img src="${v.photo}" class="w-24 h-24 mt-2 rounded-xl border-2 border-blue-900" onclick="zoom(this.src)">` : ''}
+                            <div class="mt-3 flex gap-2">
+                                <a href="tel:${v.phone}" class="bg-green-600 text-white px-4 py-2 rounded-xl font-bold text-xs">কল করুন</a>
+                                <button onclick="db.ref('orders/${k}').remove()" class="bg-red-500 text-white px-4 py-2 rounded-xl font-bold text-xs">ডিলিট</button>
+                            </div>
+                        </div>`;
+                    });
+                });
+
+                // Load Inbox for Admin
+                db.ref('inbox').on('value', snap => {
+                    const list = document.getElementById('admin-msgs-list');
+                    list.innerHTML = '<h3 class="p-4 font-black text-blue-900 border-b-4 border-blue-900 mb-4">ইউজার মেসেজ বক্স (Inbox):</h3>';
+                    snap.forEach(user => {
+                        list.innerHTML += `<div class="admin-item flex justify-between items-center">
+                            <span class="font-bold text-sm">ইউজার আইডি: ${user.key}</span>
+                            <div class="flex gap-2">
+                                <button onclick="viewConv('${user.key}')" class="bg-blue-900 text-white px-3 py-2 rounded-lg text-xs">মেসেজ দেখুন</button>
+                                <button onclick="db.ref('inbox/${user.key}').remove()" class="bg-red-500 text-white px-3 py-2 rounded-lg text-xs">ক্লিয়ার</button>
+                            </div>
+                        </div>`;
+                    });
+                });
+            }
+        }
+
+        function viewConv(uKey) {
+            const reply = prompt("ইউজারকে কি মেসেজ পাঠাতে চান?");
+            if(reply) db.ref('inbox/'+uKey).push({ role: 'admin', text: reply, time: Date.now() });
+        }
+
+        function zoom(s) {
+            const z = document.createElement('div');
+            z.style = "position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:20000;display:flex;align-items:center;justify-content:center;";
+            z.innerHTML = `<img src="${s}" style="max-width:95%;max-height:95%;border-radius:20px shadow-2xl;">`;
+            z.onclick = () => z.remove();
+            document.body.appendChild(z);
+        }
+    </script>
+</body>
+</html>
